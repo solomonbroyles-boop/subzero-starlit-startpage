@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The site has one dark theme defined in `:root` of `src/styles.css` (glow, star and online tokens included); the canvas sky reads those tokens. Why: one place to recolor the whole site.
+- Features not built yet call the shared "coming soon" notice in `src/routes/index.tsx` instead of doing nothing. Why: visitors get feedback on every button.
