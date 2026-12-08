@@ -3,7 +3,9 @@ import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { NightSky } from "@/components/NightSky";
+import { ProxyBrowser } from "@/components/ProxyBrowser";
 import { SubzeroSidebar } from "@/components/SubzeroSidebar";
+import { addressFromInput } from "@/lib/proxy-rewrite";
 
 const DESCRIPTION =
   "Subzero — a calm, icy start page for searching and jumping to your favorite sites.";
@@ -51,6 +53,7 @@ function Index() {
   const [query, setQuery] = useState("");
   const [clock, setClock] = useState("");
   const [notice, setNotice] = useState("");
+  const [browsing, setBrowsing] = useState<string | null>(null);
   const noticeTimer = useRef<number | undefined>(undefined);
 
   // The clock depends on the visitor's time zone, so it is filled in the browser only.
@@ -70,9 +73,8 @@ function Index() {
 
   const onSearch = (event: FormEvent) => {
     event.preventDefault();
-    // Searching is a placeholder for now, like the side menu.
     if (!query.trim()) return;
-    showPlaceholder("Search");
+    setBrowsing(addressFromInput(query));
   };
 
   return (
@@ -139,6 +141,8 @@ function Index() {
           </ul>
         </div>
       </main>
+
+      {browsing ? <ProxyBrowser address={browsing} onClose={() => setBrowsing(null)} /> : null}
 
       <div
         role="status"
