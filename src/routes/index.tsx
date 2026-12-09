@@ -120,11 +120,10 @@ function Index() {
           <ul className="mt-6 grid w-full grid-cols-3 gap-2.5 sm:grid-cols-6">
             {SHORTCUTS.map((site) => (
               <li key={site.name} className="min-w-0">
-                <a
-                  href={site.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card/60 px-1 py-3 backdrop-blur-sm transition-colors hover:border-primary/40 hover:bg-accent"
+                <button
+                  type="button"
+                  onClick={() => setBrowsing(site.url)}
+                  className="flex w-full cursor-pointer flex-col items-center gap-2 rounded-xl border border-border bg-card/60 px-1 py-3 backdrop-blur-sm transition-colors hover:border-primary/40 hover:bg-accent"
                 >
                   <span
                     aria-hidden="true"
@@ -135,7 +134,7 @@ function Index() {
                   <span className="w-full truncate px-1 text-xs text-muted-foreground">
                     {site.name}
                   </span>
-                </a>
+                </button>
               </li>
             ))}
           </ul>

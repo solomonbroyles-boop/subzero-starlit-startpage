@@ -8,7 +8,7 @@ describe("addressFromInput", () => {
     expect(addressFromInput(" example.com ")).toBe("https://example.com");
   });
   it("turns anything else into a search", () => {
-    expect(addressFromInput("ice cream")).toBe("https://www.bing.com/search?q=ice%20cream");
+    expect(addressFromInput("ice cream")).toBe("https://html.duckduckgo.com/html/?q=ice%20cream");
     expect(addressFromInput("subzero")).toContain("?q=subzero");
   });
 });

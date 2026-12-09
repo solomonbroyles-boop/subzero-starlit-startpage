@@ -3,7 +3,7 @@
 
 export const PROXY_PATH = "/api/proxy";
 export const FORM_TARGET_PARAM = "__pk_target";
-const SEARCH_URL = "https://www.bing.com/search?q=";
+const SEARCH_URL = "https://html.duckduckgo.com/html/?q=";
 
 export function proxyUrl(absolute: string): string {
   return `${PROXY_PATH}?url=${encodeURIComponent(absolute)}`;

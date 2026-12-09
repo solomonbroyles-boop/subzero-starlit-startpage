@@ -34,3 +34,4 @@ use the editor.
 - Features not built yet call the shared "coming soon" notice in `src/routes/index.tsx` instead of doing nothing. Why: visitors get feedback on every button.
 - The proxy browser fetches every page and file through the server route `/api/proxy` (Proxy Kit key read from the secret named in `PROXY_KEY_ENV`), and URL rewriting lives in `src/lib/proxy-rewrite.ts`. Why: the key stays on the server and rewriting stays testable.
 - Proxied responses always carry the `sandbox` CSP and the frame keeps its `sandbox` attribute without `allow-same-origin`. Why: third-party scripts must never run with this site's origin.
+- Requests to the search engine's hosts go out under a fixed list of common browser names in `src/routes/api/proxy.ts`, retried in turn on its 202 block page. Why: the engine blocks by browser name, not by visitor.

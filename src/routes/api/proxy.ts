@@ -7,6 +7,13 @@ const PROXY_KEY_ENV = "LOGO_DEV_PUBLISHABLE_KEY";
 const PROXY_API = "https://studykit.win/api/v1/fetch";
 const FORWARDED = ["accept", "accept-language", "content-type", "user-agent"];
 
+// Common browser names tried in turn for searches (see handle).
+const SEARCH_AGENTS = [
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15",
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0",
+];
+
 // Fetched pages are served sandboxed, so their scripts never run with this site's own origin.
 const SANDBOX = "sandbox allow-scripts allow-forms allow-popups";
 
@@ -59,17 +66,31 @@ async function handle(request: Request): Promise<Response> {
     if (value) headers.set(name, value);
   }
 
-  let upstream: Response;
+  // DuckDuckGo blocks by browser name: unusual ones get a picture puzzle after a few searches,
+  // so its requests go out under a common browser name, and a blocked one is retried under the next.
+  const isSearch = /(^|\.)duckduckgo\.com$/i.test(new URL(target).hostname);
+  if (isSearch && !headers.has("accept-language")) headers.set("accept-language", "en-US,en;q=0.9");
+  const agents = isSearch ? SEARCH_AGENTS : [null];
+  const body = request.method === "POST" ? await request.arrayBuffer() : null;
+
+  let upstream: Response | undefined;
   try {
-    upstream = await fetch(`${PROXY_API}?url=${encodeURIComponent(target)}`, {
-      method: request.method,
-      headers,
-      body: request.method === "POST" ? await request.arrayBuffer() : null,
-    });
+    for (const agent of agents) {
+      if (agent) headers.set("user-agent", agent);
+      upstream = await fetch(`${PROXY_API}?url=${encodeURIComponent(target)}`, {
+        method: request.method,
+        headers,
+        body,
+      });
+      if (!(isSearch && upstream.status === 202)) break;
+      console.warn("search blocked, retrying under another browser name");
+      await upstream.body?.cancel();
+    }
   } catch (error) {
     console.error("proxy fetch failed", error);
     return notice(502, "Couldn't reach that site", "Try again in a moment.");
   }
+  if (!upstream) return notice(502, "Couldn't reach that site", "Try again in a moment.");
 
   const finalUrl = upstream.headers.get("x-pk-final-url");
   const type = upstream.headers.get("content-type") ?? "";
@@ -91,6 +112,15 @@ async function handle(request: Request): Promise<Response> {
       return notice(429, "Too many pages at once", "Wait a moment and try again.");
     }
     return notice(502, "Couldn't open that site", "It didn't answer, or the address is wrong.");
+  }
+
+  // DuckDuckGo answers 202 with a picture puzzle after a burst of searches; it can't be solved here.
+  if (isSearch && upstream.status === 202) {
+    return notice(
+      503,
+      "DuckDuckGo is taking a short break",
+      "Too many searches came in at once. Try again in a minute or two.",
+    );
   }
 
   const out = new Headers({
