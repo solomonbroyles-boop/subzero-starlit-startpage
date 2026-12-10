@@ -12,6 +12,8 @@ import {
   User,
   type LucideIcon,
 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 
 type Item = { label: string; icon: LucideIcon; isNew?: boolean };
 
@@ -32,11 +34,12 @@ const itemClass =
 type Props = {
   open: boolean;
   onToggle: () => void;
-  /** Called with the button's name; every side menu function is a placeholder for now. */
+  activePage?: "home" | "games";
+  /** Called with the name of an unfinished side menu feature. */
   onPlaceholder: (label: string) => void;
 };
 
-export function SubzeroSidebar({ open, onToggle, onPlaceholder }: Props) {
+export function SubzeroSidebar({ open, onToggle, onPlaceholder, activePage = "home" }: Props) {
   const label = (text: string) => (open ? <span className="truncate">{text}</span> : null);
 
   return (
@@ -46,20 +49,20 @@ export function SubzeroSidebar({ open, onToggle, onPlaceholder }: Props) {
         open ? "w-56" : "w-14"
       }`}
     >
-      <button
-        type="button"
+      <Button
+        variant="ghost"
         onClick={onToggle}
         aria-label={open ? "Collapse side menu" : "Expand side menu"}
         aria-expanded={open}
         className={itemClass}
       >
         <PanelLeft className="size-5 shrink-0" />
-      </button>
+      </Button>
 
       <div className="my-1 h-px bg-sidebar-border" />
 
-      <button
-        type="button"
+      <Button
+        variant="ghost"
         title="New Tab"
         aria-label="New Tab"
         onClick={() => onPlaceholder("New Tab")}
@@ -67,27 +70,38 @@ export function SubzeroSidebar({ open, onToggle, onPlaceholder }: Props) {
       >
         <Plus className="size-5 shrink-0" />
         {label("New Tab")}
-      </button>
+      </Button>
 
-      <button
-        type="button"
+      <Button
+        asChild
+        variant="ghost"
+        className={`${itemClass} mt-1 ${activePage === "home" ? "bg-sidebar-accent text-sidebar-accent-foreground" : ""}`}
+      >
+      <Link
+        to="/"
         title="Home"
         aria-label="Home"
-        aria-current="page"
-        onClick={() => onPlaceholder("Home")}
-        className={`${itemClass} mt-1 bg-sidebar-accent text-sidebar-accent-foreground`}
+        aria-current={activePage === "home" ? "page" : undefined}
       >
         <Home className="size-5 shrink-0" />
         {label("Home")}
-      </button>
+      </Link>
+      </Button>
 
       <div className="flex-1" />
 
       <nav aria-label="Side menu shortcuts" className="flex flex-col gap-0.5">
         {MENU.map(({ label: text, icon: Icon, isNew }) => (
-          <button
+          text === "Games" ? (
+            <Button key={text} asChild variant="ghost" className={`${itemClass} relative ${activePage === "games" ? "bg-sidebar-accent text-sidebar-accent-foreground" : ""}`}>
+              <Link to="/games" title={text} aria-label={text} aria-current={activePage === "games" ? "page" : undefined}>
+                <Icon className="size-5 shrink-0" />
+                {label(text)}
+              </Link>
+            </Button>
+          ) : <Button
             key={text}
-            type="button"
+            variant="ghost"
             title={text}
             aria-label={text}
             onClick={() => onPlaceholder(text)}
@@ -104,10 +118,10 @@ export function SubzeroSidebar({ open, onToggle, onPlaceholder }: Props) {
                 <span className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-primary" />
               )
             ) : null}
-          </button>
+          </Button>
         ))}
-        <button
-          type="button"
+        <Button
+          variant="ghost"
           title="Status"
           aria-label="Status"
           onClick={() => onPlaceholder("Status")}
@@ -117,7 +131,7 @@ export function SubzeroSidebar({ open, onToggle, onPlaceholder }: Props) {
             <span className="size-2 rounded-full bg-online" />
           </span>
           {label("Online")}
-        </button>
+        </Button>
       </nav>
     </aside>
   );

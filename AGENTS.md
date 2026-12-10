@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- The Games route initializes the user-requested Lumin SDK only after hydration and keeps its container outside React-managed children. Why: the SDK owns its catalog and game-player DOM.
 - The site has one dark theme defined in `:root` of `src/styles.css` (glow, star and online tokens included); the canvas sky reads those tokens. Why: one place to recolor the whole site.
 - Features not built yet call the shared "coming soon" notice in `src/routes/index.tsx` instead of doing nothing. Why: visitors get feedback on every button.
 - The proxy browser fetches every page and file through the server route `/api/proxy` (Proxy Kit key read from the secret named in `PROXY_KEY_ENV`), and URL rewriting lives in `src/lib/proxy-rewrite.ts`. Why: the key stays on the server and rewriting stays testable.

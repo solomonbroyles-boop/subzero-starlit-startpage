@@ -165,6 +165,22 @@
   }
 }
 
+/* Lumin renders inside a shadow root; inherited SDK variables keep its catalog
+   aligned with Subzero even when the remote SDK defaults to its light palette. */
+#games {
+  --lumin-bg: var(--card) !important;
+  --lumin-text: var(--foreground) !important;
+  --lumin-text-secondary: var(--muted-foreground) !important;
+  --lumin-surface: var(--secondary) !important;
+  --lumin-border: var(--border) !important;
+  --lumin-input-bg: var(--background) !important;
+  --lumin-input-border: var(--input) !important;
+  --lumin-accent: var(--primary) !important;
+  --lumin-accent-hover: var(--ring) !important;
+  --lumin-skeleton: var(--muted) !important;
+  --lumin-skeleton-shine: var(--accent) !important;
+}
+
 @utility text-glow {
   color: var(--glow);
   text-shadow:
