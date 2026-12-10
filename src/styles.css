@@ -73,11 +73,12 @@
   --color-glow: var(--glow);
   --color-star: var(--star);
   --color-online: var(--online);
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--appearance-font);
 }
 
 :root {
-  /* Subzero is a dark, icy site: these are the only theme values. */
+  /* Frost is the default; appearance presets override the same semantic tokens. */
+  --appearance-font: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   color-scheme: dark;
   --radius: 0.875rem;
   --background: oklch(0.12 0.025 255);
@@ -118,41 +119,69 @@
   --online: oklch(0.75 0.17 155);
 }
 
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+[data-theme="frost"] {
+  --theme-hue: 255;
+  --theme-chroma: 0.025;
+  --primary: oklch(0.82 0.11 225);
+  --glow: oklch(0.87 0.1 220);
+  --star: oklch(0.93 0.03 230);
 }
+[data-theme="aurora"] {
+  --theme-hue: 165;
+  --theme-chroma: 0.025;
+  --primary: oklch(0.8 0.14 160);
+  --glow: oklch(0.87 0.13 165);
+  --star: oklch(0.93 0.04 160);
+}
+[data-theme="rose"] {
+  --theme-hue: 345;
+  --theme-chroma: 0.025;
+  --primary: oklch(0.8 0.14 345);
+  --glow: oklch(0.87 0.11 345);
+  --star: oklch(0.93 0.035 345);
+}
+[data-theme="ember"] {
+  --theme-hue: 65;
+  --theme-chroma: 0.018;
+  --primary: oklch(0.83 0.15 75);
+  --glow: oklch(0.89 0.13 80);
+  --star: oklch(0.94 0.04 80);
+}
+[data-theme="graphite"] {
+  --theme-hue: 0;
+  --theme-chroma: 0;
+  --primary: oklch(0.88 0 0);
+  --glow: oklch(0.94 0 0);
+  --star: oklch(0.9 0 0);
+}
+[data-theme] {
+  --background: oklch(0.12 var(--theme-chroma) var(--theme-hue));
+  --foreground: oklch(0.9 var(--theme-chroma) var(--theme-hue));
+  --card: oklch(0.17 var(--theme-chroma) var(--theme-hue));
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary-foreground: oklch(0.16 var(--theme-chroma) var(--theme-hue));
+  --secondary: oklch(0.22 var(--theme-chroma) var(--theme-hue));
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.2 var(--theme-chroma) var(--theme-hue));
+  --muted-foreground: oklch(0.68 var(--theme-chroma) var(--theme-hue));
+  --accent: oklch(0.24 var(--theme-chroma) var(--theme-hue));
+  --accent-foreground: var(--foreground);
+  --ring: var(--primary);
+  --sidebar: oklch(0.1 var(--theme-chroma) var(--theme-hue));
+  --sidebar-foreground: oklch(0.72 var(--theme-chroma) var(--theme-hue));
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-ring: var(--primary);
+}
+[data-font="dm-sans"] { --appearance-font: "DM Sans", ui-sans-serif, system-ui, sans-serif; }
+[data-font="outfit"] { --appearance-font: "Outfit", ui-sans-serif, system-ui, sans-serif; }
+[data-font="space"] { --appearance-font: "Space Grotesk", ui-sans-serif, system-ui, sans-serif; }
+[data-font="serif"] { --appearance-font: "Lora", Georgia, serif; }
+[data-font="mono"] { --appearance-font: "JetBrains Mono", ui-monospace, monospace; }
 
 @layer base {
   * {
@@ -160,6 +189,7 @@
   }
 
   body {
+    font-family: var(--appearance-font);
     background-color: var(--color-background);
     color: var(--color-foreground);
   }

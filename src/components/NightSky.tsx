@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useAppearance } from "@/components/AppearanceProvider";
 
 type Star = { x: number; y: number; r: number; phase: number; speed: number };
 type Flake = { x: number; y: number; r: number; vy: number; drift: number; phase: number };
@@ -7,15 +8,21 @@ type Streak = { x: number; y: number; len: number; speed: number; life: number }
 /** Full-screen animated night sky: twinkling stars, drifting snow and shooting stars. */
 export function NightSky() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const { theme } = useAppearance();
 
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
-    const styles = getComputedStyle(document.documentElement);
-    const starColor = styles.getPropertyValue("--star").trim() || "white";
-    const glowColor = styles.getPropertyValue("--glow").trim() || "white";
+    let starColor = "";
+    let glowColor = "";
+    const readColors = () => {
+      const styles = getComputedStyle(document.documentElement);
+      starColor = styles.getPropertyValue("--star").trim();
+      glowColor = styles.getPropertyValue("--glow").trim();
+    };
+    readColors();
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let w = 0;
@@ -127,14 +134,17 @@ export function NightSky() {
       raf = requestAnimationFrame(tick);
     };
 
+    const observer = new MutationObserver(() => { readColors(); if (still) draw(); });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     resize();
     window.addEventListener("resize", resize);
     if (!still) raf = requestAnimationFrame(tick);
     return () => {
       window.removeEventListener("resize", resize);
       cancelAnimationFrame(raf);
+      observer.disconnect();
     };
-  }, []);
+  }, [theme]);
 
   return <canvas ref={ref} aria-hidden="true" className="fixed inset-0 z-0 h-full w-full" />;
 }

@@ -34,7 +34,7 @@ const itemClass =
 type Props = {
   open: boolean;
   onToggle: () => void;
-  activePage?: "home" | "games";
+  activePage?: "home" | "games" | "settings";
   /** Called with the name of an unfinished side menu feature. */
   onPlaceholder: (label: string) => void;
 };
@@ -92,9 +92,9 @@ export function SubzeroSidebar({ open, onToggle, onPlaceholder, activePage = "ho
 
       <nav aria-label="Side menu shortcuts" className="flex flex-col gap-0.5">
         {MENU.map(({ label: text, icon: Icon, isNew }) => (
-          text === "Games" ? (
-            <Button key={text} asChild variant="ghost" className={`${itemClass} relative ${activePage === "games" ? "bg-sidebar-accent text-sidebar-accent-foreground" : ""}`}>
-              <Link to="/games" title={text} aria-label={text} aria-current={activePage === "games" ? "page" : undefined}>
+          text === "Games" || text === "Settings" ? (
+            <Button key={text} asChild variant="ghost" className={`${itemClass} relative ${activePage === (text === "Games" ? "games" : "settings") ? "bg-sidebar-accent text-sidebar-accent-foreground" : ""}`}>
+              <Link to={text === "Games" ? "/games" : "/settings"} title={text} aria-label={text} aria-current={activePage === (text === "Games" ? "games" : "settings") ? "page" : undefined}>
                 <Icon className="size-5 shrink-0" />
                 {label(text)}
               </Link>
