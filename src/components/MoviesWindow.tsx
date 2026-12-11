@@ -10,7 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-const MOVIES_URL = "https://7reel.cc/";
+const MOVIES_URL = "https://7reels.cc/";
 
 type Props = {
   open: boolean;
@@ -27,7 +27,7 @@ export function MoviesWindow({ open, onOpenChange }: Props) {
           <Clapperboard aria-hidden="true" className="size-5 shrink-0 text-primary" />
           <div className="min-w-0 flex-1">
             <DialogTitle>Movies</DialogTitle>
-            <DialogDescription className="truncate text-xs">7reel.cc</DialogDescription>
+            <DialogDescription className="truncate text-xs">7reels.cc</DialogDescription>
           </div>
           <Button
             type="button"
