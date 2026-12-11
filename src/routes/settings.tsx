@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Check, Palette, Type } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAppearance } from "@/components/AppearanceProvider";
+import { MoviesWindow } from "@/components/MoviesWindow";
 import { NightSky } from "@/components/NightSky";
 import { SubzeroSidebar } from "@/components/SubzeroSidebar";
 import { Button } from "@/components/ui/button";
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/settings")({
 function SettingsPage() {
   const [open, setOpen] = useState(false);
   const [notice, setNotice] = useState("");
+  const [moviesOpen, setMoviesOpen] = useState(false);
   const { theme, font, setTheme, setFont } = useAppearance();
   useEffect(() => {
     if (!notice) return;
@@ -33,7 +35,7 @@ function SettingsPage() {
   return (
     <div className="relative min-h-dvh bg-background font-sans text-foreground">
       <NightSky />
-      <SubzeroSidebar open={open} onToggle={() => setOpen((value) => !value)} activePage="settings" onPlaceholder={(label) => setNotice(`${label} is coming soon`)} />
+      <SubzeroSidebar open={open} onToggle={() => setOpen((value) => !value)} activePage="settings" onPlaceholder={(label) => setNotice(`${label} is coming soon`)} onMovies={() => setMoviesOpen(true)} />
       <main className="relative z-10 min-h-dvh py-8 pr-4 pl-18 sm:pr-8 sm:pl-22">
         <div className="mx-auto max-w-4xl">
           <header className="border-b border-border pb-6">
@@ -69,6 +71,7 @@ function SettingsPage() {
           </section>
         </div>
       </main>
+      <MoviesWindow open={moviesOpen} onOpenChange={setMoviesOpen} />
       <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-30 flex justify-center px-4">
         {notice ? <p className="rounded-full border border-border bg-card px-4 py-2 text-sm">{notice}</p> : null}
       </div>

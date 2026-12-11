@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
+import { MoviesWindow } from "@/components/MoviesWindow";
 import { NightSky } from "@/components/NightSky";
 import { ProxyBrowser } from "@/components/ProxyBrowser";
 import { SubzeroSidebar } from "@/components/SubzeroSidebar";
@@ -54,6 +55,7 @@ function Index() {
   const [clock, setClock] = useState("");
   const [notice, setNotice] = useState("");
   const [browsing, setBrowsing] = useState<string | null>(null);
+  const [moviesOpen, setMoviesOpen] = useState(false);
   const noticeTimer = useRef<number | undefined>(undefined);
 
   // The clock depends on the visitor's time zone, so it is filled in the browser only.
@@ -84,6 +86,7 @@ function Index() {
         open={open}
         onToggle={() => setOpen((value) => !value)}
         onPlaceholder={showPlaceholder}
+        onMovies={() => setMoviesOpen(true)}
       />
 
       <main className="relative z-10 grid min-h-dvh place-items-center py-10 pr-4 pb-[12vh] pl-18">
@@ -142,6 +145,7 @@ function Index() {
       </main>
 
       {browsing ? <ProxyBrowser address={browsing} onClose={() => setBrowsing(null)} /> : null}
+      <MoviesWindow open={moviesOpen} onOpenChange={setMoviesOpen} />
 
       <div
         role="status"

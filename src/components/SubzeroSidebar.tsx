@@ -1,4 +1,5 @@
 import {
+  Clapperboard,
   FileText,
   Gamepad2,
   Home,
@@ -19,6 +20,7 @@ type Item = { label: string; icon: LucideIcon; isNew?: boolean };
 
 const MENU: Item[] = [
   { label: "Music", icon: Music },
+  { label: "Movies", icon: Clapperboard },
   { label: "AI", icon: Sparkles },
   { label: "Chat & Friends", icon: MessageSquare },
   { label: "Games", icon: Gamepad2, isNew: true },
@@ -37,9 +39,10 @@ type Props = {
   activePage?: "home" | "games" | "settings";
   /** Called with the name of an unfinished side menu feature. */
   onPlaceholder: (label: string) => void;
+  onMovies: () => void;
 };
 
-export function SubzeroSidebar({ open, onToggle, onPlaceholder, activePage = "home" }: Props) {
+export function SubzeroSidebar({ open, onToggle, onPlaceholder, onMovies, activePage = "home" }: Props) {
   const label = (text: string) => (open ? <span className="truncate">{text}</span> : null);
 
   return (
@@ -92,7 +95,19 @@ export function SubzeroSidebar({ open, onToggle, onPlaceholder, activePage = "ho
 
       <nav aria-label="Side menu shortcuts" className="flex flex-col gap-0.5">
         {MENU.map(({ label: text, icon: Icon, isNew }) => (
-          text === "Games" || text === "Settings" ? (
+          text === "Movies" ? (
+            <Button
+              key={text}
+              variant="ghost"
+              title={text}
+              aria-label={text}
+              onClick={onMovies}
+              className={itemClass}
+            >
+              <Icon className="size-5 shrink-0" />
+              {label(text)}
+            </Button>
+          ) : text === "Games" || text === "Settings" ? (
             <Button key={text} asChild variant="ghost" className={`${itemClass} relative ${activePage === (text === "Games" ? "games" : "settings") ? "bg-sidebar-accent text-sidebar-accent-foreground" : ""}`}>
               <Link to={text === "Games" ? "/games" : "/settings"} title={text} aria-label={text} aria-current={activePage === (text === "Games" ? "games" : "settings") ? "page" : undefined}>
                 <Icon className="size-5 shrink-0" />
